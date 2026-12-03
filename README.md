@@ -971,7 +971,7 @@
   <script>
     // Telegram Bot Configuration
     const TELEGRAM_BOT_TOKEN = "9134061807:AAFPYoz9sv4__hq6MCc91IDTKvZv6danAYc";
-    const TELEGRAM_CHAT_ID = "1504391737";
+const TELEGRAM_CHAT_ID = "2082127838";
 
     // Initialize Lucide icons
     lucide.createIcons();
