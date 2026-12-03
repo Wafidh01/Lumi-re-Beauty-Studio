@@ -36,7 +36,6 @@
     };
   </script>
   <style>
-    /* Pearlescent silk & satin background gradients */
     body {
       background-color: #FFF7FB;
       background-image:
@@ -49,7 +48,6 @@
       overflow-x: hidden;
     }
 
-    /* Glassmorphism pearl cards */
     .pearl-card {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(253, 232, 244, 0.68));
       backdrop-filter: blur(14px);
@@ -70,7 +68,6 @@
         inset 0 1px 2px rgba(255, 255, 255, 1);
     }
 
-    /* Satin glossy pill button */
     .satin-btn {
       background: linear-gradient(135deg, #F472B6 0%, #DB2777 50%, #9D174D 100%);
       box-shadow:
@@ -86,7 +83,6 @@
       filter: brightness(1.05);
     }
 
-    /* Subtle floating sparkle animation */
     @keyframes twinkle {
       0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
       50% { opacity: 1; transform: scale(1.15) rotate(12deg); }
@@ -98,7 +94,6 @@
     .sparkle-delay-2 { animation-delay: 1.8s; }
     .sparkle-delay-3 { animation-delay: 2.7s; }
 
-    /* Ribbon header pill matching brochure */
     .ribbon-pill {
       background: linear-gradient(90deg, rgba(255,255,255,0.65) 0%, rgba(252,231,243,0.92) 50%, rgba(255,255,255,0.65) 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.95);
@@ -132,7 +127,6 @@
         <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.25em] text-pink-700 font-semibold border-l border-pink-300 pl-2">Beauty Studio</span>
       </a>
 
-      <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-lumiere-plum">
         <a href="#about" class="hover:text-lumiere-magenta transition-colors">About Us</a>
         <a href="#services" class="hover:text-lumiere-magenta transition-colors">Services</a>
@@ -142,7 +136,6 @@
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- My Bookings Button with badge -->
         <button id="openPassDrawerBtn" type="button" class="relative rounded-full border border-pink-200 bg-white/80 px-3.5 py-2 text-xs sm:text-sm font-semibold text-lumiere-plum hover:bg-pink-50 transition flex items-center gap-1.5 shadow-sm">
           <i data-lucide="ticket" class="w-4 h-4 text-lumiere-magenta"></i>
           <span>My Pass</span>
@@ -153,14 +146,12 @@
           Book Now
         </a>
 
-        <!-- Mobile Menu Toggle -->
         <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden rounded-xl p-2 text-lumiere-plum hover:bg-pink-100/70">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-pink-100 bg-white/95 px-4 py-4 space-y-2.5 text-sm font-medium text-lumiere-plum">
       <a href="#about" class="block rounded-xl px-3 py-2 hover:bg-pink-50 mobile-link">About Us</a>
       <a href="#services" class="block rounded-xl px-3 py-2 hover:bg-pink-50 mobile-link">Our Services</a>
@@ -177,12 +168,10 @@
     <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="pearl-card relative overflow-hidden rounded-[2rem] p-6 sm:p-12 lg:p-14">
-          <!-- Soft silk highlight overlay -->
           <div class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-gradient-to-br from-pink-300/40 via-rose-200/30 to-transparent blur-2xl"></div>
           <div class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-gradient-to-tr from-fuchsia-300/30 via-pink-200/30 to-transparent blur-2xl"></div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <!-- Left Hero Copy -->
             <div class="lg:col-span-7 text-center lg:text-left space-y-5">
               <div class="inline-flex items-center gap-2 rounded-full border border-white bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-lumiere-magenta shadow-sm">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
@@ -224,7 +213,6 @@
               </div>
             </div>
 
-            <!-- Right Hero Visual Showcase -->
             <div class="lg:col-span-5">
               <div class="relative mx-auto max-w-sm">
                 <div class="rounded-[2rem] border-2 border-white bg-gradient-to-b from-pink-200/70 via-rose-100/80 to-white/90 p-3 shadow-xl">
@@ -243,7 +231,6 @@
                   </div>
                 </div>
 
-                <!-- Floating Heart Charm Badge -->
                 <div class="absolute -top-4 -right-3 sm:-right-5 rounded-2xl border border-white bg-white/90 px-4 py-2.5 shadow-lg backdrop-blur-md flex items-center gap-2">
                   <span class="flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 text-lumiere-magenta">
                     <i data-lucide="sparkles" class="w-4 h-4"></i>
@@ -264,7 +251,6 @@
     <section id="about" class="py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          <!-- About Us Card -->
           <div class="pearl-card rounded-[2rem] p-7 sm:p-9 flex flex-col justify-between">
             <div>
               <div class="ribbon-pill inline-block rounded-full px-5 py-1.5 mb-5">
@@ -285,7 +271,6 @@
             </div>
           </div>
 
-          <!-- Why Choose Us Card -->
           <div class="pearl-card rounded-[2rem] p-7 sm:p-9 flex flex-col justify-between">
             <div>
               <div class="ribbon-pill inline-block rounded-full px-5 py-1.5 mb-5">
@@ -342,7 +327,6 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Service 1 -->
           <div class="pearl-card pearl-card-hover rounded-[1.75rem] p-6 text-center flex flex-col items-center justify-between">
             <div>
               <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-pink-100 to-rose-200 text-lumiere-magenta shadow-md">
@@ -359,7 +343,6 @@
             </button>
           </div>
 
-          <!-- Service 2 -->
           <div class="pearl-card pearl-card-hover rounded-[1.75rem] p-6 text-center flex flex-col items-center justify-between">
             <div>
               <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-pink-100 to-rose-200 text-lumiere-magenta shadow-md">
@@ -376,7 +359,6 @@
             </button>
           </div>
 
-          <!-- Service 3 -->
           <div class="pearl-card pearl-card-hover rounded-[1.75rem] p-6 text-center flex flex-col items-center justify-between">
             <div>
               <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-pink-100 to-rose-200 text-lumiere-magenta shadow-md">
@@ -393,7 +375,6 @@
             </button>
           </div>
 
-          <!-- Service 4 -->
           <div class="pearl-card pearl-card-hover rounded-[1.75rem] p-6 text-center flex flex-col items-center justify-between">
             <div>
               <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-pink-100 to-rose-200 text-lumiere-magenta shadow-md">
@@ -426,7 +407,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7">
-          <!-- Package 1: Lumière Express Scan -->
           <div class="pearl-card pearl-card-hover rounded-[2rem] overflow-hidden flex flex-col justify-between">
             <div>
               <div class="relative h-48 overflow-hidden">
@@ -472,7 +452,6 @@
             </div>
           </div>
 
-          <!-- Package 2: Colour & Shade Match -->
           <div class="pearl-card pearl-card-hover rounded-[2rem] overflow-hidden flex flex-col justify-between relative ring-2 ring-pink-300/80">
             <div>
               <div class="relative h-48 overflow-hidden">
@@ -518,7 +497,6 @@
             </div>
           </div>
 
-          <!-- Package 3: Complete Lumière Makeover -->
           <div class="pearl-card pearl-card-hover rounded-[2rem] overflow-hidden flex flex-col justify-between">
             <div>
               <div class="relative h-48 overflow-hidden">
@@ -576,7 +554,6 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Badge 1 -->
             <div class="rounded-3xl border border-white bg-white/70 p-6 shadow-sm flex flex-col items-center">
               <div class="mb-3.5 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-pink-100 to-rose-200 border-2 border-white text-lumiere-plum shadow">
                 <i data-lucide="shield-check" class="w-8 h-8 text-lumiere-magenta"></i>
@@ -587,7 +564,6 @@
               </p>
             </div>
 
-            <!-- Badge 2 -->
             <div class="rounded-3xl border border-white bg-white/70 p-6 shadow-sm flex flex-col items-center">
               <div class="mb-3.5 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-pink-100 to-rose-200 border-2 border-white text-lumiere-plum shadow">
                 <i data-lucide="heart-handshake" class="w-8 h-8 text-lumiere-magenta"></i>
@@ -598,7 +574,6 @@
               </p>
             </div>
 
-            <!-- Badge 3 -->
             <div class="rounded-3xl border border-white bg-white/70 p-6 shadow-sm flex flex-col items-center">
               <div class="mb-3.5 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-pink-100 to-rose-200 border-2 border-white text-lumiere-plum shadow">
                 <i data-lucide="gift" class="w-8 h-8 text-lumiere-magenta"></i>
@@ -631,7 +606,6 @@
 
         <div class="pearl-card rounded-[2rem] p-6 sm:p-10">
           <form id="bookingForm" class="space-y-6" novalidate>
-            <!-- Step 1: Select Package or Service -->
             <div>
               <label for="serviceSelect" class="block text-sm font-bold text-lumiere-plum mb-2">
                 1. Choose Your Package or Individual Service <span class="text-lumiere-magenta">*</span>
@@ -658,7 +632,6 @@
               </div>
             </div>
 
-            <!-- Step 2: Date & Interactive Time Slot Picker -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
               <div class="md:col-span-5">
                 <label for="bookingDate" class="block text-sm font-bold text-lumiere-plum mb-2">
@@ -687,7 +660,6 @@
               </div>
             </div>
 
-            <!-- Step 3: Client Details -->
             <div class="pt-2 border-t border-pink-200/60">
               <h3 class="text-sm font-bold text-lumiere-plum mb-3.5">4. Your Contact Details</h3>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -734,13 +706,11 @@
               </div>
             </div>
 
-            <!-- Inline Validation Banner -->
             <div id="formErrorBanner" class="hidden rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs sm:text-sm font-medium text-rose-800 flex items-center gap-2">
               <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-rose-600"></i>
               <span id="formErrorText">Please fill in all required fields.</span>
             </div>
 
-            <!-- Submit Button -->
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
               <p class="text-xs text-lumiere-plum/75">
                 ✦ Instant confirmation • Free rescheduling up to 4 hours prior
@@ -766,7 +736,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <!-- Contact Details -->
             <div class="lg:col-span-7 space-y-4">
               <div class="flex items-start gap-4 rounded-2xl bg-white/70 border border-white p-4">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pink-100 text-lumiere-magenta">
@@ -825,7 +794,6 @@
               </div>
             </div>
 
-            <!-- Interactive AI Skin Analysis QR Card -->
             <div class="lg:col-span-5">
               <div class="rounded-3xl border-2 border-white bg-gradient-to-br from-white/95 via-pink-50/90 to-rose-100/80 p-6 text-center shadow-md">
                 <p class="font-serif italic text-2xl font-bold text-lumiere-plum mb-1">
@@ -835,16 +803,11 @@
                   Preview your quick pre-visit skin &amp; undertone check right from your phone
                 </p>
 
-                <!-- Crisp Styled SVG QR Code -->
                 <div class="mx-auto w-44 h-44 rounded-2xl border-2 border-pink-200 bg-white p-3 shadow-inner flex items-center justify-center">
                   <svg viewBox="0 0 100 100" class="w-full h-full text-lumiere-deep" fill="currentColor" aria-label="AI Skin Analysis QR Code">
-                    <!-- Top Left Finder -->
                     <path d="M5,5 h25 v25 h-25 z M10,10 v15 h15 v-15 z M14,14 h7 v7 h-7 z"/>
-                    <!-- Top Right Finder -->
                     <path d="M70,5 h25 v25 h-25 z M75,10 v15 h15 v-15 z M79,14 h7 v7 h-7 z"/>
-                    <!-- Bottom Left Finder -->
                     <path d="M5,70 h25 v25 h-25 z M10,75 v15 h15 v-15 z M14,79 h7 v7 h-7 z"/>
-                    <!-- Data Modules -->
                     <rect x="36" y="7" width="6" height="6"/>
                     <rect x="48" y="7" width="6" height="12"/>
                     <rect x="60" y="13" width="6" height="6"/>
@@ -911,7 +874,7 @@
 
   <!-- MODAL 1: INSTANT DIGITAL APPOINTMENT PASS / CONFIRMATION -->
   <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-lumiere-deep/50 backdrop-blur-sm p-4">
-    <div class="pearl-card relative w-full max-w-md rounded-[2rem] p-6 sm:p-8 shadow-2xl border-2 border-white animate-[fadeIn_0.25s_ease-out]">
+    <div class="pearl-card relative w-full max-w-md rounded-[2rem] p-6 sm:p-8 shadow-2xl border-2 border-white">
       <button type="button" onclick="closeModal('confirmationModal')" aria-label="Close modal" class="absolute top-4 right-4 rounded-full bg-white/80 p-2 text-lumiere-plum hover:bg-pink-100">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
@@ -924,7 +887,6 @@
         <h3 class="font-serif text-3xl font-bold text-lumiere-plum mt-0.5">Digital Lumière Pass</h3>
       </div>
 
-      <!-- Ticket Pass Card -->
       <div id="digitalPassDetails" class="mt-5 rounded-3xl border border-pink-200 bg-white/90 p-5 shadow-inner space-y-3 text-sm">
         <!-- Populated dynamically -->
       </div>
@@ -1007,6 +969,10 @@
   </div>
 
   <script>
+    // Telegram Bot Configuration
+    const TELEGRAM_BOT_TOKEN = "9134061807:AAFPYoz9sv4__hq6MCc91IDTKvZv6danAYc";
+    const TELEGRAM_CHAT_ID = "1504391737";
+
     // Initialize Lucide icons
     lucide.createIcons();
 
@@ -1017,6 +983,18 @@
       savedBookings = JSON.parse(localStorage.getItem('lumiere_bookings') || '[]');
     } catch (e) {
       savedBookings = [];
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
     }
 
     // Set default date to tomorrow
@@ -1055,7 +1033,219 @@
       });
     }
     renderTimeSlots();
-// ... existing code ...
+
+    // Helper: Select Package/Service & Smooth Scroll
+    function selectPackageAndScroll(optionValue) {
+      const select = document.getElementById('serviceSelect');
+      if (select) select.value = optionValue;
+      document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectServiceAndScroll(optionValue) {
+      selectPackageAndScroll(optionValue);
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // Update Saved Bookings Badge & List
+    function updateBookingsUI() {
+      const badge = document.getElementById('bookingCountBadge');
+      const listContainer = document.getElementById('savedBookingsList');
+
+      if (savedBookings.length > 0) {
+        badge.textContent = savedBookings.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      if (!listContainer) return;
+
+      if (savedBookings.length === 0) {
+        listContainer.innerHTML = '<p class="text-center text-xs text-lumiere-plum/70 py-8">No upcoming passes saved yet. Book your session below! ♡</p>';
+        return;
+      }
+
+      listContainer.innerHTML = savedBookings.map((b, idx) => `
+        <div class="rounded-2xl border border-pink-200 bg-white/90 p-4 shadow-sm flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-lumiere-magenta">${b.refId}</span>
+            <h4 class="font-bold text-sm text-lumiere-plum mt-0.5">${b.service}</h4>
+            <p class="text-xs text-lumiere-plum/75 mt-1">📅 ${b.date} • ⏰ ${b.time}</p>
+            <p class="text-xs text-lumiere-plum/75 mt-0.5">👤 ${b.name} (${b.phone})</p>
+          </div>
+          <button type="button" onclick="cancelBooking(${idx})" class="text-xs font-semibold text-rose-600 hover:underline">
+            Cancel
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function cancelBooking(index) {
+      savedBookings.splice(index, 1);
+      localStorage.setItem('lumiere_bookings', JSON.stringify(savedBookings));
+      updateBookingsUI();
+      showToast('Appointment pass removed.');
+    }
+
+    updateBookingsUI();
+
+    document.getElementById('openPassDrawerBtn')?.addEventListener('click', () => {
+      updateBookingsUI();
+      openModal('myBookingsModal');
+    });
+
+    // AI Mini-Quiz Logic
+    document.getElementById('openAiPreviewBtn')?.addEventListener('click', () => {
+      document.getElementById('aiQuizResult')?.classList.add('hidden');
+      openModal('aiQuizModal');
+    });
+
+    function recommendPackage(type) {
+      const resultBox = document.getElementById('aiQuizResult');
+      const titleEl = document.getElementById('aiRecTitle');
+      const descEl = document.getElementById('aiRecDesc');
+      const bookBtn = document.getElementById('aiRecBookBtn');
+
+      const map = {
+        scan: {
+          title: 'Lumière Express Scan — RM 15',
+          desc: 'Ideal for quick hydration, undertone & skincare diagnostics in 15 mins.',
+          val: 'Lumière Express Scan — RM 15 (15 mins)'
+        },
+        colour: {
+          title: 'Colour & Shade Match — RM 39',
+          desc: 'Best for discovering your seasonal palette & custom foundation/lip shades.',
+          val: 'Colour & Shade Match — RM 39 (30 mins)'
+        },
+        makeover: {
+          title: 'Complete Lumière Makeover — RM 69',
+          desc: 'Full 60-min VIP facial, draping, makeup styling & Digital Lumière Passport.',
+          val: 'Complete Lumière Makeover — RM 69 (60 mins)'
+        }
+      };
+
+      const pick = map[type];
+      if (!pick) return;
+
+      titleEl.textContent = pick.title;
+      descEl.textContent = pick.desc;
+      resultBox.classList.remove('hidden');
+      bookBtn.onclick = () => {
+        closeModal('aiQuizModal');
+        selectPackageAndScroll(pick.val);
+      };
+    }
+
+    // Form Submission + Send to Telegram Bot
+    const bookingForm = document.getElementById('bookingForm');
+    let latestPassText = '';
+
+    bookingForm?.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const errorBanner = document.getElementById('formErrorBanner');
+      const errorText = document.getElementById('formErrorText');
+
+      const service = document.getElementById('serviceSelect').value;
+      const date = document.getElementById('bookingDate').value;
+      const time = document.getElementById('selectedTimeSlot').value;
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const notes = document.getElementById('clientNotes').value.trim() || 'None';
+
+      if (!date || !time || !name || !phone || !email) {
+        errorText.textContent = 'Please fill in your preferred date, full name, phone/WhatsApp, and email address.';
+        errorBanner.classList.remove('hidden');
+        return;
+      }
+
+      errorBanner.classList.add('hidden');
+
+      const refId = 'LUM-' + Math.floor(100000 + Math.random() * 900000);
+      const bookingObj = { refId, service, date, time, name, phone, email, notes };
+
+      savedBookings.unshift(bookingObj);
+      localStorage.setItem('lumiere_bookings', JSON.stringify(savedBookings));
+      updateBookingsUI();
+
+      // Send booking notification to Telegram Bot
+      const telegramMessage =
+        "🌸 *NEW APPOINTMENT - LUMIÈRE BEAUTY STUDIO* 🌸\n\n" +
+        "🆔 *Ref ID:* " + refId + "\n" +
+        "💅 *Service:* " + service + "\n" +
+        "📅 *Date:* " + date + "\n" +
+        "⏰ *Time Slot:* " + time + "\n\n" +
+        "👤 *Customer:* " + name + "\n" +
+        "📱 *Phone/WhatsApp:* " + phone + "\n" +
+        "📧 *Email:* " + email + "\n" +
+        "📝 *Notes:* " + notes;
+
+      try {
+        await fetch("https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: telegramMessage,
+            parse_mode: "Markdown"
+          })
+        });
+      } catch (err) {
+        console.error("Telegram notification error:", err);
+      }
+
+      // Show Digital Pass Modal
+      const passDetails = document.getElementById('digitalPassDetails');
+      passDetails.innerHTML = `
+        <div class="flex justify-between border-b border-pink-100 pb-2">
+          <span class="text-xs text-lumiere-plum/70">Booking Reference</span>
+          <span class="font-bold text-lumiere-magenta">${refId}</span>
+        </div>
+        <div class="flex justify-between border-b border-pink-100 pb-2">
+          <span class="text-xs text-lumiere-plum/70">Service</span>
+          <span class="font-semibold text-lumiere-plum text-right">${service}</span>
+        </div>
+        <div class="flex justify-between border-b border-pink-100 pb-2">
+          <span class="text-xs text-lumiere-plum/70">Date &amp; Time</span>
+          <span class="font-semibold text-lumiere-plum">${date} • ${time}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-xs text-lumiere-plum/70">Guest</span>
+          <span class="font-semibold text-lumiere-plum">${name} (${phone})</span>
+        </div>
+      `;
+
+      latestPassText = `Lumière Beauty Studio Pass (${refId})\nService: ${service}\nDate: ${date} at ${time}\nGuest: ${name} (${phone})`;
+      openModal('confirmationModal');
+      bookingForm.reset();
+      dateInput.value = `${yyyy}-${mm}-${dd}`;
+      selectedTimeSlotInput.value = '2:00 PM';
+      renderTimeSlots();
+    });
+
+    document.getElementById('copyPassBtn')?.addEventListener('click', () => {
+      if (!latestPassText) return;
+      navigator.clipboard?.writeText(latestPassText);
+      showToast('Pass details copied to clipboard! ♡');
+    });
+
     function showToast(msg) {
       const toast = document.getElementById('toastMsg');
       toast.textContent = msg;
@@ -1063,48 +1253,5 @@
       setTimeout(() => toast.classList.add('hidden'), 2600);
     }
   </script>
-
-  <!-- Telegram Bot Appointment Integration -->
-  <script>
-  const TELEGRAM_BOT_TOKEN = "9134061807:AAFPYoz9sv4__hq6MCc91IDTKvZv6danAYc";
-  const TELEGRAM_CHAT_ID = "1504391737";
-
-  document.addEventListener("submit", function (e) {
-    const form = e.target;
-    
-    // Ambil nilai terus dari ID borang & input
-    const service = form.querySelector("select")?.value || "Not selected";
-    const date = document.getElementById("bookingDate")?.value || "Not selected";
-    const timeSlot = document.getElementById("selectedTimeSlot")?.value || "Not selected";
-
-    const inputs = form.querySelectorAll("input:not([type='hidden']):not([type='date'])");
-    const fullName = inputs[0]?.value || "";
-    const phone = inputs[1]?.value || "";
-    const email = inputs[2]?.value || "";
-    const notes = form.querySelector("textarea")?.value || "None";
-
-    if (!fullName || !phone) return;
-
-    const message = "🌸 *NEW APPOINTMENT - LUMIÈRE BEAUTY STUDIO* 🌸\n\n" +
-                    "💅 *Service:* " + service + "\n" +
-                    "📅 *Date:* " + date + "\n" +
-                    "⏰ *Time Slot:* " + timeSlot + "\n\n" +
-                    "👤 *Customer:* " + fullName + "\n" +
-                    "📱 *Phone/WhatsApp:* " + phone + "\n" +
-                    "📧 *Email:* " + email + "\n" +
-                    "📝 *Notes:* " + notes;
-
-    fetch("https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      keepalive: true,
-      body: JSON.stringify({
-        chat_id: TELEGRAM_CHAT_ID,
-        text: message,
-        parse_mode: "Markdown"
-      })
-    });
-  }, true);
-</script>
 </body>
 </html>
