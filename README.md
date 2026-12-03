@@ -1055,6 +1055,7 @@
       });
     }
     renderTimeSlots();
+// ... existing code ...
     function showToast(msg) {
       const toast = document.getElementById('toastMsg');
       toast.textContent = msg;
@@ -1064,7 +1065,7 @@
   </script>
 
   <!-- Telegram Bot Appointment Integration -->
-    <script>
+  <script>
   const TELEGRAM_BOT_TOKEN = "9134061807:AAFPYoz9sv4__hq6MCc91IDTKvZv6danAYc";
   const TELEGRAM_CHAT_ID = "1504391737";
 
@@ -1105,5 +1106,5 @@
     });
   }, true);
 </script>
-  </body>
+</body>
 </html>
