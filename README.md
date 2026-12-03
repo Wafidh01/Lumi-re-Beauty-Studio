@@ -816,7 +816,11 @@
                 </span>
                 <div>
                   <h3 class="text-sm font-bold text-lumiere-plum">Website &amp; Socials</h3>
-                  <p class="text-sm text-lumiere-plum/85">www.lumierestudio.my &nbsp;|&nbsp; <span class="font-semibold text-lumiere-magenta">@LumiereStudio.my</span></p>
+                  <p class="text-sm text-lumiere-plum/85">
+                    <a href="https://wafidh01.github.io/Lumi-re-Beauty-Studio/" target="_blank" rel="noopener noreferrer" class="font-medium text-lumiere-magenta hover:underline">https://wafidh01.github.io/Lumi-re-Beauty-Studio/</a>
+                    &nbsp;|&nbsp;
+                    <a href="https://wafidh01.github.io/Lumi-re-Beauty-Studio/" target="_blank" rel="noopener noreferrer" class="font-semibold text-lumiere-magenta hover:underline">@LumiereStudio.my</a>
+                  </p>
                 </div>
               </div>
             </div>
@@ -893,6 +897,15 @@
       <p class="mt-4 text-xs text-lumiere-plum/65">
         Lot 2-18, Level 2, Pavilion Bukit Bintang, 55100 Kuala Lumpur • Open Daily 10:00 AM – 9:30 PM
       </p>
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-lumiere-magenta">
+        <a href="https://wafidh01.github.io/Lumi-re-Beauty-Studio/" target="_blank" rel="noopener noreferrer" class="hover:underline">Official Website</a>
+        <span class="text-pink-300">•</span>
+        <a href="https://wafidh01.github.io/Lumi-re-Beauty-Studio/" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram</a>
+        <span class="text-pink-300">•</span>
+        <a href="https://wafidh01.github.io/Lumi-re-Beauty-Studio/" target="_blank" rel="noopener noreferrer" class="hover:underline">TikTok</a>
+        <span class="text-pink-300">•</span>
+        <a href="https://wafidh01.github.io/Lumi-re-Beauty-Studio/" target="_blank" rel="noopener noreferrer" class="hover:underline">Facebook</a>
+      </div>
     </div>
   </footer>
 
@@ -1032,7 +1045,7 @@
         btn.type = 'button';
         btn.textContent = slot;
         btn.className = isSelected
-          ? 'rounded-xl border-2 border-lumiere-magenta bg-lumiere-magenta py-2.5 px-3 text-xs sm:text-sm font-bold text-white shadow-sm transition'
+          ? 'rounded-xl border-2 border-pink-600 bg-pink-600 py-2.5 px-3 text-xs sm:text-sm font-bold text-white shadow-sm transition'
           : 'rounded-xl border border-pink-200 bg-white/90 py-2.5 px-3 text-xs sm:text-sm font-semibold text-lumiere-plum hover:border-pink-400 hover:bg-pink-50 transition';
         btn.addEventListener('click', () => {
           selectedTimeSlotInput.value = slot;
@@ -1042,246 +1055,77 @@
       });
     }
     renderTimeSlots();
-
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    document.querySelectorAll('.mobile-link').forEach((link) => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // Helper: Select Package/Service from cards and smooth-scroll to Booking section
-    function selectPackageAndScroll(packageValue) {
-      const select = document.getElementById('serviceSelect');
-      select.value = packageValue;
-      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-      select.classList.add('ring-4', 'ring-pink-300');
-      setTimeout(() => select.classList.remove('ring-4', 'ring-pink-300'), 1200);
-    }
-
-    function selectServiceAndScroll(serviceValue) {
-      selectPackageAndScroll(serviceValue);
-    }
-
-    // Update Saved Pass Badge
-    function updateBookingBadge() {
-      const badge = document.getElementById('bookingCountBadge');
-      if (savedBookings.length > 0) {
-        badge.textContent = savedBookings.length;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-    updateBookingBadge();
-
-    // Form Submission & Digital Pass Generation
-    const bookingForm = document.getElementById('bookingForm');
-    const formErrorBanner = document.getElementById('formErrorBanner');
-    const formErrorText = document.getElementById('formErrorText');
-    let latestPassSummary = '';
-
-    bookingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      formErrorBanner.classList.add('hidden');
-
-      const service = document.getElementById('serviceSelect').value;
-      const dateVal = document.getElementById('bookingDate').value;
-      const timeVal = selectedTimeSlotInput.value;
-      const name = document.getElementById('clientName').value.trim();
-      const phone = document.getElementById('clientPhone').value.trim();
-      const email = document.getElementById('clientEmail').value.trim();
-      const notes = document.getElementById('clientNotes').value.trim();
-
-      if (!dateVal || !timeVal || !name || !phone || !email) {
-        formErrorText.textContent = 'Please complete your preferred date, time slot, name, phone, and email.';
-        formErrorBanner.classList.remove('hidden');
-        return;
-      }
-
-      const refCode = 'LUM-' + Math.floor(100000 + Math.random() * 900000);
-      const formattedDate = new Date(dateVal + 'T00:00:00').toLocaleDateString('en-MY', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      });
-
-      const bookingRecord = {
-        refCode,
-        service,
-        date: formattedDate,
-        time: timeVal,
-        name,
-        phone,
-        email,
-        notes: notes || 'Standard studio consultation'
-      };
-
-      savedBookings.unshift(bookingRecord);
-      try {
-        localStorage.setItem('lumiere_bookings', JSON.stringify(savedBookings));
-      } catch (err) {
-        // Ignore storage quota issues
-      }
-      updateBookingBadge();
-
-      // Populate Digital Pass Modal
-      const passDetails = document.getElementById('digitalPassDetails');
-      passDetails.innerHTML = `
-        <div class="flex items-center justify-between border-b border-dashed border-pink-200 pb-2.5">
-          <span class="text-xs font-semibold text-pink-700">Booking Ref</span>
-          <span class="rounded-full bg-pink-100 px-3 py-0.5 font-mono text-xs font-bold text-lumiere-magenta">${refCode}</span>
-        </div>
-        <div>
-          <span class="text-[11px] uppercase tracking-wider text-pink-700 font-semibold">Selected Experience</span>
-          <p class="font-bold text-lumiere-plum text-base">${service}</p>
-        </div>
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <div class="rounded-2xl bg-pink-50/80 p-2.5">
-            <span class="text-[11px] text-pink-700 block">Date</span>
-            <span class="font-bold text-lumiere-plum text-xs sm:text-sm">${formattedDate}</span>
-          </div>
-          <div class="rounded-2xl bg-pink-50/80 p-2.5">
-            <span class="text-[11px] text-pink-700 block">Time</span>
-            <span class="font-bold text-lumiere-plum text-xs sm:text-sm">${timeVal}</span>
-          </div>
-        </div>
-        <div class="pt-1 text-xs text-lumiere-plum/85 space-y-1">
-          <p><strong>Guest:</strong> ${name} (${phone})</p>
-          <p><strong>Location:</strong> Lot 2-18, Level 2, Pavilion Bukit Bintang, KL</p>
-        </div>
-      `;
-
-      latestPassSummary = `Lumière Beauty Studio Pass (${refCode})\nService: ${service}\nDate & Time: ${formattedDate} at ${timeVal}\nGuest: ${name}\nLocation: Lot 2-18, Level 2, Pavilion Bukit Bintang, KL`;
-
-      openModal('confirmationModal');
-      bookingForm.reset();
-      dateInput.value = `${yyyy}-${mm}-${dd}`;
-      selectedTimeSlotInput.value = '2:00 PM';
-      renderTimeSlots();
-    });
-
-    // Copy Pass Details using execCommand fallback
-    document.getElementById('copyPassBtn').addEventListener('click', () => {
-      const tempTextArea = document.createElement('textarea');
-      tempTextArea.value = latestPassSummary;
-      document.body.appendChild(tempTextArea);
-      tempTextArea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Appointment Pass copied to clipboard! ♡');
-      } catch (err) {
-        showToast('Pass ready! Screenshot to save.');
-      }
-      document.body.removeChild(tempTextArea);
-    });
-
-    // Open My Bookings Modal
-    document.getElementById('openPassDrawerBtn').addEventListener('click', () => {
-      renderSavedBookings();
-      openModal('myBookingsModal');
-    });
-
-    function renderSavedBookings() {
-      const list = document.getElementById('savedBookingsList');
-      if (savedBookings.length === 0) {
-        list.innerHTML = `
-          <div class="rounded-3xl border border-pink-200 bg-white/75 p-8 text-center">
-            <p class="font-serif italic text-xl text-lumiere-plum">No appointments booked yet ♡</p>
-            <p class="text-xs text-lumiere-plum/70 mt-1">Select a package or service below to create your Digital Lumière Pass.</p>
-            <button type="button" onclick="closeModal('myBookingsModal'); document.getElementById('booking').scrollIntoView({behavior:'smooth'});" class="satin-btn mt-4 rounded-full px-5 py-2.5 text-xs font-bold text-white">
-              Book First Visit
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      list.innerHTML = savedBookings
-        .map(
-          (b, idx) => `
-          <div class="rounded-2xl border border-pink-200 bg-white/90 p-4 shadow-sm space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="rounded-full bg-pink-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-lumiere-magenta">${b.refCode}</span>
-              <button type="button" onclick="cancelBooking(${idx})" class="text-xs text-rose-500 hover:underline font-medium">Cancel</button>
-            </div>
-            <p class="font-bold text-sm text-lumiere-plum">${b.service}</p>
-            <p class="text-xs text-lumiere-plum/80">📅 ${b.date} &nbsp;•&nbsp; ⏰ ${b.time}</p>
-            <p class="text-xs text-lumiere-plum/70">👤 ${b.name} (${b.phone})</p>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    function cancelBooking(index) {
-      savedBookings.splice(index, 1);
-      try {
-        localStorage.setItem('lumiere_bookings', JSON.stringify(savedBookings));
-      } catch (e) {}
-      updateBookingBadge();
-      renderSavedBookings();
-      showToast('Appointment cancelled.');
-    }
-
-    // AI Mini-Quiz Modal Logic
-    document.getElementById('openAiPreviewBtn').addEventListener('click', () => {
-      document.getElementById('aiQuizResult').classList.add('hidden');
-      openModal('aiQuizModal');
-    });
-
-    function recommendPackage(type) {
-      const resultBox = document.getElementById('aiQuizResult');
-      const titleEl = document.getElementById('aiRecTitle');
-      const descEl = document.getElementById('aiRecDesc');
-      const btnEl = document.getElementById('aiRecBookBtn');
-
-      let pkgValue = '';
-      if (type === 'scan') {
-        titleEl.textContent = 'Lumière Express Scan — RM 15 (15 mins)';
-        descEl.textContent = 'Includes quick AI skin type & undertone scan + instant digital skin report and budget-friendly recommendations.';
-        pkgValue = 'Lumière Express Scan — RM 15 (15 mins)';
-      } else if (type === 'colour') {
-        titleEl.textContent = 'Colour & Shade Match — RM 39 (30 mins)';
-        descEl.textContent = 'Includes AI scan + personal seasonal colour analysis + custom foundation & lip shade matching trial.';
-        pkgValue = 'Colour & Shade Match — RM 39 (30 mins)';
-      } else {
-        titleEl.textContent = 'Complete Lumière Makeover — RM 69 (60 mins)';
-        descEl.textContent = 'Full AI scan + mini hydrating facial + seasonal colour draping + everyday makeup styling + Digital Lumière Passport.';
-        pkgValue = 'Complete Lumière Makeover — RM 69 (60 mins)';
-      }
-
-      btnEl.onclick = () => {
-        closeModal('aiQuizModal');
-        selectPackageAndScroll(pkgValue);
-      };
-      resultBox.classList.remove('hidden');
-    }
-
-    // Modal Helpers
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
+// ... existing code ... -->
     function showToast(msg) {
       const toast = document.getElementById('toastMsg');
       toast.textContent = msg;
       toast.classList.remove('hidden');
       setTimeout(() => toast.classList.add('hidden'), 2600);
     }
+  </script>
+
+  <!-- Telegram Bot Appointment Integration -->
+  <script>
+    const TELEGRAM_BOT_TOKEN = "9134061807:AAFPYoz9sv4__hq6MCc91IDTKvZv6danAYc";
+    const TELEGRAM_CHAT_ID = "1504391737";
+
+    document.addEventListener("DOMContentLoaded", function () {
+      // Cari butang Confirm Appointment
+      const buttons = document.querySelectorAll("button");
+      let confirmBtn = null;
+      buttons.forEach(btn => {
+        if (btn.innerText.includes("Confirm Appointment")) {
+          confirmBtn = btn;
+        }
+      });
+
+      if (confirmBtn) {
+        confirmBtn.addEventListener("click", async function () {
+          const service = document.querySelector("select")?.value || "Not selected";
+          const date = document.querySelector('input[type="date"]')?.value || "Not selected";
+
+          // Ambil slot masa yang dipilih (butang warna pink aktif)
+          const activeTimeBtn = document.querySelector('button.bg-pink-600, button[class*="active"], button[style*="background"]');
+          const timeSlot = activeTimeBtn && !activeTimeBtn.innerText.includes("Confirm") && !activeTimeBtn.innerText.includes("Book")
+            ? activeTimeBtn.innerText.trim()
+            : "Selected on form";
+
+          // Ambil maklumat pelanggan
+          const inputs = document.querySelectorAll("input");
+          let fullName = "", phone = "", email = "";
+
+          inputs.forEach(input => {
+            const ph = (input.placeholder || "").toLowerCase();
+            if (ph.includes("aina") || ph.includes("name")) fullName = input.value;
+            if (ph.includes("345") || ph.includes("phone") || ph.includes("whatsapp")) phone = input.value;
+            if (ph.includes("email")) email = input.value;
+          });
+
+          const notes = document.querySelector("textarea")?.value || "None";
+
+          if (!fullName || !phone) return;
+
+          const message = `🌸 *NEW APPOINTMENT - LUMIÈRE BEAUTY STUDIO* 🌸\n\n` +
+            `💅 *Service:* ${service}\n` +
+            `📅 *Date:* ${date}\n` +
+            `⏰ *Time Slot:* ${timeSlot}\n\n` +
+            `👤 *Customer:* ${fullName}\n` +
+            `📱 *Phone/WhatsApp:* ${phone}\n` +
+            `📧 *Email:* ${email}\n` +
+            `📝 *Notes:* ${notes}`;
+
+          await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: TELEGRAM_CHAT_ID,
+              text: message,
+              parse_mode: "Markdown"
+            })
+          });
+        });
+      }
+    });
   </script>
 </body>
 </html>
