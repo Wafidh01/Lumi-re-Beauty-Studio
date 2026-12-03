@@ -1055,7 +1055,6 @@
       });
     }
     renderTimeSlots();
-// ... existing code ... -->
     function showToast(msg) {
       const toast = document.getElementById('toastMsg');
       toast.textContent = msg;
@@ -1065,67 +1064,46 @@
   </script>
 
   <!-- Telegram Bot Appointment Integration -->
-  <script>
-    const TELEGRAM_BOT_TOKEN = "9134061807:AAFPYoz9sv4__hq6MCc91IDTKvZv6danAYc";
-    const TELEGRAM_CHAT_ID = "1504391737";
+    <script>
+  const TELEGRAM_BOT_TOKEN = "9134061807:AAFPYoz9sv4__hq6MCc91IDTKvZv6danAYc";
+  const TELEGRAM_CHAT_ID = "1504391737";
 
-    document.addEventListener("DOMContentLoaded", function () {
-      // Cari butang Confirm Appointment
-      const buttons = document.querySelectorAll("button");
-      let confirmBtn = null;
-      buttons.forEach(btn => {
-        if (btn.innerText.includes("Confirm Appointment")) {
-          confirmBtn = btn;
-        }
-      });
+  document.addEventListener("submit", function (e) {
+    const form = e.target;
+    
+    // Ambil nilai terus dari ID borang & input
+    const service = form.querySelector("select")?.value || "Not selected";
+    const date = document.getElementById("bookingDate")?.value || "Not selected";
+    const timeSlot = document.getElementById("selectedTimeSlot")?.value || "Not selected";
 
-      if (confirmBtn) {
-        confirmBtn.addEventListener("click", async function () {
-          const service = document.querySelector("select")?.value || "Not selected";
-          const date = document.querySelector('input[type="date"]')?.value || "Not selected";
+    const inputs = form.querySelectorAll("input:not([type='hidden']):not([type='date'])");
+    const fullName = inputs[0]?.value || "";
+    const phone = inputs[1]?.value || "";
+    const email = inputs[2]?.value || "";
+    const notes = form.querySelector("textarea")?.value || "None";
 
-          // Ambil slot masa yang dipilih (butang warna pink aktif)
-          const activeTimeBtn = document.querySelector('button.bg-pink-600, button[class*="active"], button[style*="background"]');
-          const timeSlot = activeTimeBtn && !activeTimeBtn.innerText.includes("Confirm") && !activeTimeBtn.innerText.includes("Book")
-            ? activeTimeBtn.innerText.trim()
-            : "Selected on form";
+    if (!fullName || !phone) return;
 
-          // Ambil maklumat pelanggan
-          const inputs = document.querySelectorAll("input");
-          let fullName = "", phone = "", email = "";
+    const message = "🌸 *NEW APPOINTMENT - LUMIÈRE BEAUTY STUDIO* 🌸\n\n" +
+                    "💅 *Service:* " + service + "\n" +
+                    "📅 *Date:* " + date + "\n" +
+                    "⏰ *Time Slot:* " + timeSlot + "\n\n" +
+                    "👤 *Customer:* " + fullName + "\n" +
+                    "📱 *Phone/WhatsApp:* " + phone + "\n" +
+                    "📧 *Email:* " + email + "\n" +
+                    "📝 *Notes:* " + notes;
 
-          inputs.forEach(input => {
-            const ph = (input.placeholder || "").toLowerCase();
-            if (ph.includes("aina") || ph.includes("name")) fullName = input.value;
-            if (ph.includes("345") || ph.includes("phone") || ph.includes("whatsapp")) phone = input.value;
-            if (ph.includes("email")) email = input.value;
-          });
-
-          const notes = document.querySelector("textarea")?.value || "None";
-
-          if (!fullName || !phone) return;
-
-          const message = `🌸 *NEW APPOINTMENT - LUMIÈRE BEAUTY STUDIO* 🌸\n\n` +
-            `💅 *Service:* ${service}\n` +
-            `📅 *Date:* ${date}\n` +
-            `⏰ *Time Slot:* ${timeSlot}\n\n` +
-            `👤 *Customer:* ${fullName}\n` +
-            `📱 *Phone/WhatsApp:* ${phone}\n` +
-            `📧 *Email:* ${email}\n` +
-            `📝 *Notes:* ${notes}`;
-
-          await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id: TELEGRAM_CHAT_ID,
-              text: message,
-              parse_mode: "Markdown"
-            })
-          });
-        });
-      }
+    fetch("https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text: message,
+        parse_mode: "Markdown"
+      })
     });
-  </script>
-</body>
+  }, true);
+</script>
+  </body>
 </html>
