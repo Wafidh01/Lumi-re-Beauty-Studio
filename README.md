@@ -1198,11 +1198,12 @@ const TELEGRAM_CHAT_ID = "2082127838";
         "📝 *Notes:* " + notes;
 
       try {
-        await fetch("https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage", {
+        await fetch("https://api.telegram.org/bot" + 1406462019 + 2082127838 + "/sendMessage", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
+            chat_id: 1406462019,
+            chat_id: 2082127838
             text: telegramMessage,
             parse_mode: "Markdown"
           })
