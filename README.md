@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumière Beauty Studio — Beauty That Matches You</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Great Vibes & Cormorant Garamond for romantic script/serif, Plus Jakarta Sans for clean body -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
@@ -969,9 +967,9 @@
   </div>
 
   <script>
-    // Telegram Bot Configuration
+    // Telegram Bot Configuration (Fadh & Atikah)
     const TELEGRAM_BOT_TOKEN = "9134061807:AAFPYoz9sv4__hq6MCc91IDTKvZv6danAYc";
-const TELEGRAM_CHAT_ID = "2082127838";
+    const TELEGRAM_CHAT_IDS = ["2082127838", "1504391737"];
 
     // Initialize Lucide icons
     lucide.createIcons();
@@ -1185,7 +1183,7 @@ const TELEGRAM_CHAT_ID = "2082127838";
       localStorage.setItem('lumiere_bookings', JSON.stringify(savedBookings));
       updateBookingsUI();
 
-      // Send booking notification to Telegram Bot
+      // Send booking notification to Telegram Bot (both Fadh & Atikah)
       const telegramMessage =
         "🌸 *NEW APPOINTMENT - LUMIÈRE BEAUTY STUDIO* 🌸\n\n" +
         "🆔 *Ref ID:* " + refId + "\n" +
@@ -1197,19 +1195,20 @@ const TELEGRAM_CHAT_ID = "2082127838";
         "📧 *Email:* " + email + "\n" +
         "📝 *Notes:* " + notes;
 
-      try {
-        await fetch("https://api.telegram.org/bot" + 1406462019 + 2082127838 + "/sendMessage", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: 1406462019,
-            chat_id: 2082127838
-            text: telegramMessage,
-            parse_mode: "Markdown"
-          })
-        });
-      } catch (err) {
-        console.error("Telegram notification error:", err);
+      for (const chatId of TELEGRAM_CHAT_IDS) {
+        try {
+          await fetch("https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: chatId,
+              text: telegramMessage,
+              parse_mode: "Markdown"
+            })
+          });
+        } catch (err) {
+          console.error("Telegram notification error:", err);
+        }
       }
 
       // Show Digital Pass Modal
